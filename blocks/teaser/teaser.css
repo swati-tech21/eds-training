@@ -1,0 +1,138 @@
+.teaser.charging {
+  display: grid;
+  grid-template-columns: minmax(0, 45%) minmax(0, 1fr);
+  gap: 3rem;
+  align-items: center;
+
+  width: 100%;
+  max-width: 1680px;
+  margin: 0 auto;
+  box-sizing: border-box;
+}
+
+.charging-left {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+}
+
+.charging-icon {
+  flex-shrink: 0;
+}
+
+.charging-icon svg {
+    width: 108px;
+    height: 107px;
+    margin-top: 3rem;
+    margin-left: 4.5rem;
+
+}
+
+.charging-left h1 {
+  margin: 0;
+  font-size: clamp(5rem, 8vw, 8.5rem);
+  font-weight: 400;
+  line-height: .9;
+  /* letter-spacing: -0.04em; */
+}
+
+.charging-right p {
+    
+  font-family: roboto, sans-serif;
+  margin: 0 0 2rem;
+  font-size: 1rem;
+  font-weight: 400;
+  line-height: 1.25;
+   max-width: 33rem;
+  width: 100%;
+  
+}
+.charging-left,
+.charging-right {
+  min-width: 0;
+}
+
+.charging-right{
+margin-top: 5rem;
+}
+.charging-cta {
+  display: inline-flex;
+  align-items: center;
+  gap: .75rem;
+
+  color: #000 !important;
+  text-decoration: none;
+  font-size: 1rem;
+  font-weight: 400;
+  transition: color .3s ease;
+}
+
+.charging-cta:hover {
+  color: #6f6f6f !important;
+  text-decoration: none;
+}
+
+.arrow-wrapper {
+  position: relative;
+  width: 18px;
+  height: 18px;
+  overflow: hidden;
+}
+
+.arrow {
+  position: absolute;
+  inset: 0;
+  width: 18px;
+  height: 18px;
+  transition: transform .35s ease;
+}
+
+.arrow-current {
+  transform: translateX(0);
+}
+
+.arrow-next {
+  transform: translateX(-20px);
+}
+
+.charging-cta:hover .arrow-current {
+  transform: translateX(20px);
+}
+
+.charging-cta:hover .arrow-next {
+  transform: translateX(0);
+}
+
+@media (max-width: 991px) {
+  .teaser.charging {
+    grid-template-columns: 1fr;
+    gap: 2rem;
+    padding: 3rem 1.5rem;
+  }
+
+  .charging-left {
+    gap: 1rem;
+  }
+
+  .charging-icon svg {
+    width: 48px;
+    height: 48px;
+  }
+
+  .charging-left h1 {
+    font-size: clamp(3rem, 10vw, 5rem);
+  }
+
+  .charging-right h2 {
+    font-family: roboto, sans-serif;
+    font-size: 1.25rem;
+    max-width: 100%;
+    font-weight: 400;
+  }
+
+  .charging-cta {
+    font-size: 1.125rem;
+    
+   
+  }
+}

@@ -1,37 +1,162 @@
-.hero-container .hero-wrapper {
-  max-width: unset;
-  padding: 0;
-}
-
-.hero {
+.hero.block {
   position: relative;
-  padding: 40px 24px;
-  min-height: 300px;
+   min-height: 514px;
+  display: flex;
+  align-items: center;
+  overflow: hidden; 
+  
 }
 
-.hero h1 {
-  max-width: 1200px;
-  margin-left: auto;
-  margin-right: auto;
-  color: var(--background-color);
-}
-
-.hero picture {
+.hero.block .hero-image {
   position: absolute;
-  z-index: -1;
   inset: 0;
-  object-fit: cover;
-  box-sizing: border-box;
+  z-index: 0;
+  margin: 0;
 }
 
-.hero img {
-  object-fit: cover;
+.hero.block .hero-image picture {
+  position: absolute;
+  inset: 0;
+}
+
+.hero.block .hero-image img {
   width: 100%;
   height: 100%;
+  object-fit: cover;
+  object-position: center;
+  display: block;
 }
 
-@media (width >= 900px) {
-  .hero {
-    padding: 40px 32px;
+.hero.block .hero-content {
+  position: relative;
+  z-index: 1;
+  max-width: 420px;
+  padding: 0 40px;
+  margin-left: 4.5rem;
+  margin-bottom: 9rem;
+}
+
+
+/* was: .hero.block .hero-content h1 */
+.hero.block .hero-content .hero-title {
+  font-family: roboto, sans-serif;
+  font-size: 31px;
+  font-weight: 400;
+  margin: 0 0 1px;
+  line-height: 1;
+  letter-spacing: -1.5px;
+  color: #0d0d0d;
+}
+
+/* covers both: separate subtitle heading, AND span wrapped after <br> */
+.hero.block .hero-content .hero-subtitle,
+.hero.block .hero-content .hero-title .hero-subtitle-text {
+  font-family: roboto, sans-serif;
+  font-size: 31px;
+  font-weight: 400;
+  color: #6e6565;;
+  margin: 0 0 1px;
+  line-height: 1;
+  letter-spacing: -1.5px;
+  display: block;
+  width: 20rem;
+}
+
+.hero.block .hero-content .button-container {
+  margin: 0;
+}
+
+.hero.block .hero-cta {
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+    padding: 14px 14px;
+    border: 1.4px solid var(--text-color, #0d0d0d);
+    background: transparent;
+    color: var(--text-color, #0d0d0d);
+    font-size: 16px;
+    font-weight: 500;
+    height: 18px;
+    width: fit-content;
+    white-space: nowrap;
+    text-decoration: none;
+    transition: border-color 0.3s ease;
+    margin-top: 2rem;
+}
+
+.hero.block .hero-cta:hover,
+.hero.block .hero-cta:focus-visible {
+  border-color: #7a7a7a;
+}
+
+.hero.block .hero-cta svg {
+  width: 16px;
+  height: 16px;
+  flex-shrink: 0;
+}
+
+.hero.block .arrow-wrapper {
+  position: relative;
+  width: 18px;
+  height: 18px;
+  overflow: hidden;
+}
+
+.hero.block .arrow {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 18px;
+  height: 18px;
+  transition: transform 0.35s ease;
+}
+
+.hero.block .arrow polyline {
+  stroke: currentColor;
+}
+
+.hero.block .arrow-current {
+  transform: translateX(0);
+}
+
+.hero.block .arrow-next {
+  transform: translateX(-22px);
+}
+
+.hero.block .hero-cta:hover .arrow-current {
+  transform: translateX(22px);
+}
+
+.hero.block .hero-cta:hover .arrow-next {
+  transform: translateX(0);
+}
+
+.hero.text-only-grey {
+  background-color: #ececec;
+}
+
+.hero.text-only-grey .hero-content {
+  max-width: 480px;
+}
+
+@media (max-width: 900px) {
+  .hero.block {
+    min-height: 480px;
+    padding: 48px 0;
+    align-items: flex-start;
+  }
+
+  .hero.block .hero-content {
+    padding: 0 24px;
+    max-width: 100%;
+  }
+
+  .hero.block .hero-content .hero-title {
+    font-size: 26px;
+  }
+
+  .hero.block .hero-content .hero-subtitle,
+  .hero.block .hero-content .hero-title .hero-subtitle-text {
+    font-size: 20px;
   }
 }

@@ -1,27 +1,113 @@
-.cards > ul {
-  list-style: none;
-  margin: 0;
-  padding: 0;
-  display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(257px, 1fr));
-  gap: 24px;
+
+.cards.arrow-icon {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
 }
 
-.cards > ul > li {
-  border: 1px solid #dadada;
-  background-color: var(--background-color);
+
+.cards.arrow-icon > div {
+    display: flex;
+    flex-direction: column;
+    padding: 40px;
+    min-height: 346px;
+
+    border-right: 1.5px solid #d8d8d8;
+    border-bottom: 1.5px solid #d8d8d8;
 }
 
-.cards .cards-card-body {
-  margin: 16px;
+/* Content first */
+.cards.arrow-icon > div > div:last-child {
+    order: 1;
 }
 
-.cards .cards-card-image {
-  line-height: 0;
+/* Image last */
+.cards.arrow-icon > div > div:first-child {
+    order: 2;
+    margin-top: auto;
 }
 
-.cards > ul > li img {
-  width: 100%;
-  aspect-ratio: 4 / 3;
-  object-fit: cover;
+.cards.arrow-icon picture {
+    display: flex;
+    justify-content: center;
+    width: 100%;
+}
+
+.cards.arrow-icon img {
+    display: block;
+    width: 100%;
+    max-width: 650px;
+    height: auto;
+}
+
+.cards.arrow-icon h2 {
+    font-family: roboto, sans-serif;
+    /* margin: 0 0 12px; */
+    font-size: 2.2rem;
+    padding: 0px 0px 0px 113px;
+    /* font-weight: 500; */
+}
+
+.cards.arrow-icon p {
+    margin: 0;
+}
+
+.cards.arrow-icon p a {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+
+    color: #000 !important;
+    text-decoration: none;
+    font-size: 15px;
+    font-weight: 500;
+}
+
+.cards.arrow-icon .cta-icon {
+    width: 16px;
+    height: 16px;
+    flex-shrink: 0;
+}
+
+@media (max-width:768px){
+
+    .cards.arrow-icon{
+        grid-template-columns:1fr;
+    }
+
+}
+p a {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.arrow-wrapper {
+  position: relative;
+  width: 18px;
+  height: 18px;
+  overflow: hidden;
+}
+
+.arrow {
+  position: absolute;
+  inset: 0;
+  width: 18px;
+  height: 18px;
+  transition: transform .3s ease;
+}
+
+.arrow-current {
+  transform: translateX(0);
+}
+
+.arrow-next {
+  transform: translateX(-22px);
+}
+
+p a:hover .arrow-current {
+  transform: translateX(22px);
+}
+
+p a:hover .arrow-next {
+  transform: translateX(0);
 }
