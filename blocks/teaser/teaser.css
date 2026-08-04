@@ -142,3 +142,188 @@ main > .section.teaser-container {
    
   }
 }
+/* ==========================================================================
+   TABLET / MOBILE
+   ========================================================================== */
+
+@media (max-width: 991px) {
+
+  main > .section.teaser-container {
+    margin-top: 0;
+    margin-bottom: 0;
+  }
+
+  .teaser.charging {
+    position: relative;
+
+    display: flex;
+    flex-direction: column;
+    align-items: stretch;
+
+    width: 100%;
+    max-width: 100%;
+    min-height: 390px;
+
+    margin: 0;
+    padding: 42px 24px 28px;
+
+    gap: 0;
+
+    box-sizing: border-box;
+  }
+
+
+  /* ==========================================================
+     LEFT AREA
+     ========================================================== */
+
+  .charging-left {
+    display: block;
+    width: 100%;
+  }
+
+
+  /* Heading */
+
+  .charging-left h1 {
+    margin: 0;
+
+    font-family: roboto, sans-serif;
+    font-size: 58px;
+    font-weight: 400;
+    line-height: 0.95;
+    letter-spacing: -0.04em;
+  }
+
+
+  /* ==========================================================
+     LARGE DIAGONAL ICON
+     Move it to bottom-left like Polestar
+     ========================================================== */
+
+  .charging-icon {
+    position: absolute;
+
+    left: 24px;
+    bottom: 28px;
+
+    margin: 0;
+  }
+
+  .charging-icon svg {
+    display: block;
+
+    width: 58px;
+    height: 58px;
+
+    margin: 0;
+  }
+
+
+  /* ==========================================================
+     RIGHT CONTENT
+     ========================================================== */
+
+  .charging-right {
+    width: 100%;
+
+    margin: 20px 0 0;
+  }
+
+
+  /* Description */
+
+  .charging-right p {
+    width: 100%;
+    max-width: 320px;
+
+    margin: 0;
+
+    font-family: roboto, sans-serif;
+    font-size: 16px;
+    font-weight: 400;
+    line-height: 1.15;
+    letter-spacing: -0.02em;
+  }
+
+
+  /* ==========================================================
+     CTA
+     ========================================================== */
+
+  .charging-cta {
+    display: inline-flex;
+    align-items: center;
+
+    gap: 8px;
+
+    margin-top: 16px;
+
+    font-size: 16px;
+    line-height: 1.2;
+
+    color: #000 !important;
+    text-decoration: none;
+  }
+
+
+  .charging-cta .arrow-wrapper {
+    width: 18px;
+    height: 18px;
+  }
+
+  .charging-cta .arrow {
+    width: 18px;
+    height: 18px;
+  }
+}
+
+
+/* ==========================================================================
+   SMALL MOBILE
+   ========================================================================== */
+
+@media (max-width: 480px) {
+
+  .teaser.charging {
+    min-height: 390px;
+
+    padding:
+      42px
+      24px
+      28px;
+  }
+
+  .charging-left h1 {
+    font-size: 58px;
+    line-height: 0.95;
+    letter-spacing: -2.5px;
+  }
+
+  .charging-right {
+    margin-top: 20px;
+  }
+
+  .charging-right p {
+    max-width: 310px;
+
+    font-size: 16px;
+    line-height: 1.15;
+  }
+
+  .charging-cta {
+    margin-top: 16px;
+
+    font-size: 16px;
+  }
+
+  .charging-icon {
+    left: 24px;
+    bottom: 28px;
+  }
+
+  .charging-icon svg {
+    width: 58px;
+    height: 58px;
+  }
+}

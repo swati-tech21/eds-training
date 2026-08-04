@@ -1,73 +1,397 @@
-/* large variant */
-main > .section.compact{
-    margin-top: -34px;
-    margin-bottom:-41px;
-    
+/* ==========================================================================
+   SECTION
+   ========================================================================== */
+
+main > .section.compact {
+  margin-top: -34px;
+  margin-bottom: -41px;
 }
 
-.cta-list{
-margin: 5.5rem 8rem 6.3rem 7.2rem;
+
+/* ==========================================================================
+   CTA LIST - BASE / DESKTOP
+   ========================================================================== */
+
+.cta-list {
+  margin: 5.5rem 8rem 6.3rem 7.2rem;
 }
-.cta-list-container{
-    align-items: center;
-    
-    margin-left: 8rem;
+
+.cta-list-container {
+  align-items: center;
+  margin-left: 8rem;
 }
+
+
+/* ==========================================================================
+   LARGE VARIANT - DESKTOP
+   ========================================================================== */
+
 .cta-list.large .cta-item {
-    display: grid;
-    grid-template-columns: 1fr auto;
-    /* align-items: center; */
-    color: black !important;
-    /* padding: 10px 0; */
-    width: 65.5rem;
-    text-decoration: none !important;
-    /* border-bottom: 1px solid #d8d8d8; */
+  display: grid;
+  grid-template-columns: 1fr auto;
+
+  width: 65.5rem;
+
+  color: #000 !important;
+  text-decoration: none !important;
 }
-.cta-list.large .cta-item:hover{
-      color: rgb(87, 86, 86) !important;
+
+.cta-list.large .cta-item:hover {
+  color: rgb(87, 86, 86) !important;
 }
 
 .cta-list.large .cta-item span {
-    font-family: roboto, sans-serif;
-    font-size: 111px;
-    line-height: 1;
-    letter-spacing: -0.3rem;
-    font-weight: 400;
-}
+  font-family: roboto, sans-serif;
 
+  font-size: 111px;
+  line-height: 1;
+  letter-spacing: -0.3rem;
+  font-weight: 400;
+}
 
 .cta-list.large .cta-icon {
-       /* width: 252px; */
-    padding-top: 2rem;
-    height: 56px;
+  height: 56px;
+  padding-top: 2rem;
 }
 
-/* compact variant */
+
+/* ==========================================================================
+   COMPACT VARIANT - DESKTOP
+   ========================================================================== */
+
 .cta-list.compact {
-    display: grid;
-    grid-template-columns: repeat(3, 1fr);
-    gap: 40px;
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+
+  gap: 40px;
 }
 
 .cta-list.compact .cta-item {
-    display: grid;
-    grid-template-columns: 1fr auto;
-    align-items: center;
-    color: black !important;
-    padding-bottom: 13px;
-    text-decoration: none !important;
+  display: grid;
+  grid-template-columns: 1fr auto;
+  align-items: center;
 
-    border-bottom: 1px solid black;
+  padding-bottom: 13px;
+
+  color: #000 !important;
+  text-decoration: none !important;
+
+  border-bottom: 1px solid #000;
 }
-.cta-list.compact .cta-item:hover{
-     color: rgb(94, 93, 93) !important;
+
+.cta-list.compact .cta-item:hover {
+  color: rgb(94, 93, 93) !important;
 }
 
 .cta-list.compact .cta-item span {
-    font-size: 28px;
+  font-size: 28px;
 }
 
 .cta-list.compact .cta-icon {
+  width: 24px;
+  height: 24px;
+}
+
+
+/* ==========================================================================
+   TABLET
+   ========================================================================== */
+
+@media (max-width: 900px) {
+
+  /* --------------------------------------------------------------------------
+     CONTAINER
+     -------------------------------------------------------------------------- */
+
+  .cta-list-container {
+    width: 100%;
+    max-width: 100%;
+    min-width: 0;
+
+    margin: 0;
+    padding: 0 32px;
+
+    box-sizing: border-box;
+  }
+
+  .cta-list {
+    width: 100%;
+    max-width: 100%;
+    min-width: 0;
+
+    margin: 60px 0;
+
+    box-sizing: border-box;
+  }
+
+
+  /* --------------------------------------------------------------------------
+     LARGE CTA
+     -------------------------------------------------------------------------- */
+
+  .cta-list.large {
+    width: 100%;
+    max-width: 100%;
+    min-width: 0;
+  }
+
+  .cta-list.large .cta-item {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    align-items: center;
+
+    width: 100%;
+    max-width: 100%;
+    min-width: 0;
+
+    gap: 24px;
+
+    box-sizing: border-box;
+  }
+
+  .cta-list.large .cta-item span {
+    min-width: 0;
+
+    font-size: 64px;
+    line-height: 0.95;
+    letter-spacing: -2px;
+
+    white-space: normal;
+  }
+
+  .cta-list.large .cta-icon {
+    width: 32px;
+    height: 32px;
+
+    padding-top: 0;
+
+    flex-shrink: 0;
+  }
+
+
+  /* --------------------------------------------------------------------------
+     COMPACT CTA
+     -------------------------------------------------------------------------- */
+
+  .cta-list.compact {
+    grid-template-columns: 1fr;
+
+    width: 100%;
+    max-width: 100%;
+    min-width: 0;
+
+    gap: 24px;
+  }
+
+  .cta-list.compact .cta-item {
+    width: 100%;
+    max-width: 100%;
+    min-width: 0;
+
+    box-sizing: border-box;
+  }
+}
+
+
+/* ==========================================================================
+   MOBILE
+   ========================================================================== */
+
+@media (max-width: 768px) {
+
+  /* --------------------------------------------------------------------------
+     CONTAINER
+     -------------------------------------------------------------------------- */
+
+  .cta-list-container {
+    width: 100%;
+    max-width: 100%;
+    min-width: 0;
+
+    margin: 0;
+    padding: 0;
+
+    box-sizing: border-box;
+  }
+
+
+  /* --------------------------------------------------------------------------
+     CTA LIST
+     -------------------------------------------------------------------------- */
+
+  .cta-list {
+    width: 100%;
+    max-width: 100%;
+    min-width: 0;
+
+    margin: 0;
+
+    padding: 64px 24px;
+
+    box-sizing: border-box;
+  }
+
+
+  /* --------------------------------------------------------------------------
+     LARGE CTA
+     -------------------------------------------------------------------------- */
+
+  .cta-list.large {
+    width: 100%;
+    max-width: 100%;
+    min-width: 0;
+  }
+
+  .cta-list.large .cta-item {
+    display: grid;
+
+    /*
+     * Column 1 = text
+     * Column 2 = arrow
+     */
+    grid-template-columns: minmax(0, 1fr) 28px;
+
+    align-items: center;
+
+    width: 100%;
+    max-width: 100%;
+    min-width: 0;
+
+    gap: 16px;
+
+    box-sizing: border-box;
+
+    color: #000 !important;
+    text-decoration: none !important;
+  }
+
+
+  /* --------------------------------------------------------------------------
+     LARGE CTA TEXT
+     -------------------------------------------------------------------------- */
+
+  .cta-list.large .cta-item span {
+    display: block;
+
+    /*
+     * Controls wrapping like official site:
+     *
+     * Find a
+     * retailer
+     *
+     * About
+     * Polestar
+     *
+     * Newsletter
+     * sign up
+     */
+    width: 190px;
+    max-width: 100%;
+    min-width: 0;
+
+    font-family: roboto, sans-serif;
+
+    font-size: 40px;
+    line-height: 0.92;
+    letter-spacing: -2px;
+    font-weight: 400;
+
+    white-space: normal;
+  }
+
+
+  /* --------------------------------------------------------------------------
+     LARGE CTA ARROW
+     -------------------------------------------------------------------------- */
+
+  .cta-list.large .cta-icon {
+    width: 28px;
+    height: 28px;
+
+    padding: 0;
+
+    justify-self: end;
+
+    flex-shrink: 0;
+  }
+
+
+  /* --------------------------------------------------------------------------
+     COMPACT CTA
+     -------------------------------------------------------------------------- */
+
+  .cta-list.compact {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+
+    width: 100%;
+    max-width: 100%;
+    min-width: 0;
+
+    gap: 20px;
+  }
+
+  .cta-list.compact .cta-item {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+
+    width: 100%;
+    max-width: 100%;
+    min-width: 0;
+
+    gap: 16px;
+
+    padding-bottom: 12px;
+
+    box-sizing: border-box;
+  }
+
+  .cta-list.compact .cta-item span {
+    min-width: 0;
+
+    font-size: 22px;
+    line-height: 1.1;
+
+    white-space: normal;
+  }
+
+  .cta-list.compact .cta-icon {
+    width: 20px;
+    height: 20px;
+
+    flex-shrink: 0;
+  }
+}
+
+
+/* ==========================================================================
+   SMALL MOBILE
+   ========================================================================== */
+
+@media (max-width: 480px) {
+
+  .cta-list {
+    padding: 64px 24px;
+  }
+
+  .cta-list.large .cta-item {
+    grid-template-columns: minmax(0, 1fr) 24px;
+
+    gap: 16px;
+  }
+
+  .cta-list.large .cta-item span {
+    width: 190px;
+    max-width: 100%;
+    min-width: 0;
+
+    font-size: 40px;
+    line-height: 0.92;
+    letter-spacing: -2px;
+  }
+
+  .cta-list.large .cta-icon {
     width: 24px;
     height: 24px;
+  }
 }

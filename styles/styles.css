@@ -331,59 +331,316 @@ main .pink{
   background-color: rgb(255, 220, 226);
 }
 
+/* ==========================================================================
+   THREE COLUMN SECTION
+   ========================================================================== */
+
 .section.three-column.hero-container {
   display: grid;
-  grid-template-columns: repeat(3, 1fr);
-  gap: 12px;
-  align-items: center;
+
+  /* Hero + Desktop Image 1 + Desktop Image 2 */
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+
+  gap: 8px;
+
+  width: 100%;
+  max-width: none;
+
+  margin: 0;
+  padding: 0;
+
+  align-items: stretch;
 }
+
+
+/* ==========================================================================
+   REMOVE EDS DEFAULT WRAPPER FROM GRID LAYOUT - DESKTOP
+   ========================================================================== */
 
 .section.three-column.hero-container > .default-content-wrapper {
   display: contents;
 }
 
-.section.three-column.hero-container .default-content-wrapper p {
+
+/* ==========================================================================
+   ALL DIRECT GRID ITEMS
+   ========================================================================== */
+
+.section.three-column.hero-container > *,
+.section.three-column.hero-container > .default-content-wrapper > * {
+  width: 100%;
+  min-width: 0;
+}
+
+
+/* ==========================================================================
+   HERO COLUMN
+   ========================================================================== */
+
+.section.three-column.hero-container .hero.block {
+  width: 100%;
+  height: 100%;
+
+  min-width: 0;
+  min-height: auto;
+
+  margin: 0;
+
+  align-items: center;
+}
+
+
+.section.three-column.hero-container
+.hero.block
+.hero-content {
+  position: relative;
+  z-index: 1;
+
+  max-width: 420px;
+
+  padding: 0 40px;
+
+  margin-left: 4.5rem;
+  margin-bottom: 127px;
+}
+
+
+.section.three-column.hero-container .hero-description {
+  width: 15rem;
+
+  font-size: 16px;
+  font-weight: 500;
+  letter-spacing: -0.4px;
+  line-height: 20px;
+}
+
+
+/* ==========================================================================
+   IMAGE COLUMNS
+   ========================================================================== */
+
+.section.three-column.hero-container
+.default-content-wrapper p {
+  width: 100%;
+  height: 100%;
+
   margin: 0;
 }
 
-.section.three-column.hero-container .default-content-wrapper picture,
-.section.three-column.hero-container .default-content-wrapper img {
+
+.section.three-column.hero-container
+.default-content-wrapper picture {
+  display: block;
+
   width: 100%;
   height: 100%;
+}
+
+
+.section.three-column.hero-container
+.default-content-wrapper img {
+  display: block;
+
+  width: 100%;
+  height: 100%;
+
   object-fit: cover;
+}
+
+
+/* ==========================================================================
+   RESPONSIVE IMAGE VISIBILITY - DESKTOP
+   ========================================================================== */
+
+/*
+ * JS creates:
+ *
+ * .desktop-image
+ * .desktop-image-1
+ * .desktop-image-2
+ * .mobile-image
+ *
+ * Desktop:
+ * Show desktop images
+ * Hide mobile image
+ */
+
+.section.three-column.hero-container .desktop-image {
   display: block;
 }
-.section.three-column.hero-container .hero.block {
-  min-height: auto;
-}
-.section.three-column.hero-container {
-  display: grid;
-  grid-template-columns: repeat(3, 1fr);
-  gap: 12px;
-  align-items: center;
 
-  /* remove any inherited section padding/margin */
-  padding: 0;
-  margin: 0;
-  max-width: none;
-  width: 100%;
+
+.section.three-column.hero-container .mobile-image {
+  display: none;
 }
 
-.section.three-column.hero-container {
-  display: grid;
-  grid-template-columns: repeat(3, 1fr);
-  gap: 12px;
-  align-items: stretch; /* was center — stretch makes all columns match height */
-}
 
-.section.three-column.hero-container > .default-content-wrapper {
-  display: contents;
-}
 
-/* let the hero fill its grid cell instead of using its own min-height */
-.section.three-column.hero-container .hero.block {
-  min-height: auto;
-  height: 100%;
-  align-items: center; /* keep text vertically centered inside the hero itself */
-}
+/* ==========================================================================
+   THREE COLUMN SECTION - MOBILE
+   ========================================================================== */
 
+@media (max-width: 768px) {
+
+  /* --------------------------------------------------------------------------
+     SECTION
+     -------------------------------------------------------------------------- */
+
+  .section.three-column.hero-container {
+    display: block;
+
+    width: 100%;
+    max-width: 100%;
+
+    margin: 0;
+    padding: 0;
+
+    overflow: hidden;
+  }
+
+
+  /* --------------------------------------------------------------------------
+     HERO / TEXT CONTENT
+     -------------------------------------------------------------------------- */
+
+  .section.three-column.hero-container .hero.block {
+    display: block;
+
+    width: 100%;
+    height: auto;
+
+    min-height: 0;
+
+    margin: 0;
+
+    box-sizing: border-box;
+  }
+
+
+  .section.three-column.hero-container
+  .hero.block
+  .hero-content {
+    position: relative;
+
+    width: 100%;
+    max-width: none;
+
+    margin: 0;
+
+    padding: 48px 24px 24px;
+
+    box-sizing: border-box;
+  }
+
+
+  /* --------------------------------------------------------------------------
+     HEADING
+     -------------------------------------------------------------------------- */
+
+  .section.three-column.hero-container
+  .hero.block
+  .hero-title {
+    margin: 0;
+
+    font-size: 32px;
+    line-height: 1;
+    letter-spacing: -1.5px;
+  }
+
+
+  /* --------------------------------------------------------------------------
+     DESCRIPTION
+     -------------------------------------------------------------------------- */
+
+  .section.three-column.hero-container
+  .hero-description {
+    width: 100%;
+    max-width: 320px;
+
+    margin-top: 12px;
+
+    font-size: 16px;
+    line-height: 1.1;
+    letter-spacing: -0.4px;
+  }
+
+
+  /* --------------------------------------------------------------------------
+     CTA
+     -------------------------------------------------------------------------- */
+
+  .section.three-column.hero-container
+  .hero-cta {
+    margin-top: 26px;
+  }
+
+
+  /* --------------------------------------------------------------------------
+     RESTORE DEFAULT CONTENT WRAPPER
+     -------------------------------------------------------------------------- */
+
+  .section.three-column.hero-container
+  > .default-content-wrapper {
+    display: block;
+
+    width: 100%;
+    max-width: 100%;
+  }
+
+
+  /* ==========================================================================
+     IMAGE VISIBILITY - MOBILE
+     ========================================================================== */
+
+  /*
+   * Hide BOTH desktop images
+   */
+
+  .section.three-column.hero-container
+  .desktop-image {
+    display: none;
+  }
+
+
+  /*
+   * Show ONLY mobile image
+   */
+
+  .section.three-column.hero-container
+  .mobile-image {
+    display: block;
+
+    width: 100%;
+    height: auto;
+
+    margin: 0;
+  }
+
+
+  /* --------------------------------------------------------------------------
+     MOBILE PICTURE
+     -------------------------------------------------------------------------- */
+
+  .section.three-column.hero-container
+  .mobile-image picture {
+    display: block;
+
+    width: 100%;
+    height: auto;
+  }
+
+
+  /* --------------------------------------------------------------------------
+     MOBILE IMAGE
+     -------------------------------------------------------------------------- */
+
+  .section.three-column.hero-container
+  .mobile-image img {
+    display: block;
+
+    width: 100%;
+    height: auto;
+
+    object-fit: contain;
+  }
+}

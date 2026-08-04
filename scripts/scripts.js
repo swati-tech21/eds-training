@@ -151,6 +151,8 @@ export function decorateMain(main) {
   decorateIcons(main);
   buildAutoBlocks(main);
   decorateSections(main);
+
+  decorateThreeColumnSections(main);
   decorateBlocks(main);
   decorateButtons(main);
 }
@@ -212,6 +214,44 @@ async function loadPage() {
   await loadEager(document);
   await loadLazy(document);
   loadDelayed();
+
+}
+
+function decorateThreeColumnSections(main) {
+  const sections = main.querySelectorAll('.section.three-column');
+
+  sections.forEach((section) => {
+    const wrapper = section.querySelector('.default-content-wrapper');
+     console.log(wrapper)
+    if (!wrapper) return;
+
+    const children = [...wrapper.children];
+
+    children.forEach((element) => {
+      const label = element.textContent.trim().toLowerCase();
+      console.log(label)
+      let imageClass = '';
+
+      if (label === 'desktop image 1') {
+        imageClass = 'desktop-image desktop-image-1';
+      } else if (label === 'desktop image 2') {
+        imageClass = 'desktop-image desktop-image-2';
+      } else if (label === 'mobile image') {
+        imageClass = 'mobile-image';
+      }
+
+      if (!imageClass) return;
+
+      const imageElement = element.nextElementSibling;
+
+      if (imageElement?.querySelector('picture')) {
+        imageElement.classList.add(...imageClass.split(' '));
+      }
+
+      // Remove authoring label from rendered page
+      element.remove();
+    });
+  });
 }
 
 loadPage();
