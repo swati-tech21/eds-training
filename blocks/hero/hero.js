@@ -1,12 +1,13 @@
 function normalizeHeroHeadings(container) {
-  const headings = [...container.querySelectorAll('h1,h2,h3,h4,h5,h6')];
+  const headings = [
+    ...container.querySelectorAll('h1, h2, h3, h4, h5, h6'),
+  ];
 
   if (headings.length >= 2) {
     headings[0].classList.add('hero-title');
-    headings[1].classList.add('hero-subtitle');
 
-    headings.slice(2).forEach((h) => {
-      h.classList.add('hero-subtitle');
+    headings.slice(1).forEach((heading) => {
+      heading.classList.add('hero-subtitle');
     });
 
     return;
@@ -14,6 +15,7 @@ function normalizeHeroHeadings(container) {
 
   if (headings.length === 1) {
     const heading = headings[0];
+
     heading.classList.add('hero-title');
 
     const br = heading.querySelector('br');
@@ -38,77 +40,166 @@ function normalizeHeroHeadings(container) {
 export default function decorate(block) {
   const rows = [...block.children];
 
-  const hasImage = rows[0]?.querySelector('picture,img');
-
-  let imageRow;
-  let headingRow;
-  let descriptionRow;
-  let ctaRow;
-
-  if (hasImage) {
-    [imageRow, headingRow, descriptionRow, ctaRow] = rows;
-  } else {
-    [headingRow, descriptionRow, ctaRow] = rows;
-    block.classList.add('text-only');
-  }
-
-  if (!headingRow || !descriptionRow || !ctaRow) {
-    return;
-  }
-
-  // image wrapper
-  if (imageRow) {
-    imageRow.classList.add('hero-image');
-  }
-
-  
-
-  // content wrapper
   const content = document.createElement('div');
   content.className = 'hero-content';
 
-  content.append(headingRow);
+  let imageRow;
 
-  if (descriptionRow) {
-  const description = descriptionRow.querySelector('p');
+  rows.forEach((row) => {
+    const columns = [...row.children];
 
-  if (description) {
-    description.classList.add('hero-description');
+    const picture = row.querySelector('picture');
+
+    if (picture) {
+      imageRow = row;
+      imageRow.classList.add('hero-image');
+      return;
+    }
+
+    /*
+     * New authoring structure:
+     *
+     * column[0] = field label
+     * column[1] = actual authored content
+     *
+     * Example:
+     *
+     * Heading & Sub Heading | Polestar 3...
+     * Description          | Description...
+     * CTA                  | Discover...
+     */
+
+    if (columns.length < 2) {
+      return;
+    }
+
+    const label = columns[0]?.textContent.trim().toLowerCase();
+    const value = columns[1];
+
+    if (!label || !value) {
+      return;
+    }
+
+    /* =====================================================
+       HEADING & SUB HEADING
+       ===================================================== */
+
+    if (label.includes('heading')) {
+      const hasHeading = value.querySelector(
+        'h1, h2, h3, h4, h5, h6',
+      );
+
+      if (!hasHeading) {
+        return;
+      }
+
+      normalizeHeroHeadings(value);
+
+      content.append(value);
+      return;
+    }
+
+    /* =====================================================
+       DESCRIPTION
+       ===================================================== */
+
+    if (label.includes('description')) {
+      const description = value.querySelector('p');
+
+      if (!description?.textContent.trim()) {
+        return;
+      }
+
+      description.classList.add('hero-description');
+
+      content.append(value);
+      return;
+    }
+
+    /* =====================================================
+       CTA
+       ===================================================== */
+
+    if (label.includes('cta')) {
+      const existingLink = value.querySelector('a');
+
+      if (!existingLink) {
+        return;
+      }
+
+      const linkText = existingLink.textContent.trim();
+
+      if (!linkText) {
+        return;
+      }
+
+      existingLink.classList.add('hero-cta');
+
+      existingLink.innerHTML = `
+        <span>${linkText}</span>
+
+        <span class="arrow-wrapper">
+
+          <svg
+            class="arrow arrow-current"
+            viewBox="0 0 24 24"
+            aria-hidden="true">
+
+            <path
+              d="M3 12H19"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="2">
+            </path>
+
+            <path
+              d="M13 6L19 12L13 18"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="2">
+            </path>
+
+          </svg>
+
+          <svg
+            class="arrow arrow-next"
+            viewBox="0 0 24 24"
+            aria-hidden="true">
+
+            <path
+              d="M3 12H19"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="2">
+            </path>
+
+            <path
+              d="M13 6L19 12L13 18"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="2">
+            </path>
+
+          </svg>
+
+        </span>
+      `;
+
+      content.append(existingLink);
+    }
+  });
+
+  /* =====================================================
+     TEXT ONLY
+     ===================================================== */
+
+  if (!imageRow) {
+    block.classList.add('text-only');
   }
-}
 
-  content.append(descriptionRow);
-
-  normalizeHeroHeadings(content);
-
-  // CTA
-  const paragraphs = [...ctaRow.querySelectorAll('p')];
-
-  const label = paragraphs[0]?.textContent.trim() || 'Read more';
-  const url = paragraphs[1]?.textContent.trim() || '#';
-
-  const button = document.createElement('a');
-
-  button.className = 'hero-cta';
-  button.href = url.startsWith('http') ? url : `https://${url}`;
-
-  button.innerHTML = `
-      <span>${label}</span>
-
-      <span class="arrow-wrapper">
-          <svg class="arrow arrow-current" viewBox="0 0 24 24" aria-hidden="true">
-              <path d="M3 12H19" fill="none" stroke="currentColor" stroke-width="2"></path>
-              <path d="M13 6L19 12L13 18" fill="none" stroke="currentColor" stroke-width="2"></path>
-          </svg>
-
-          <svg class="arrow arrow-next" viewBox="0 0 24 24" aria-hidden="true">
-              <path d="M3 12H19" fill="none" stroke="currentColor" stroke-width="2"></path>
-              <path d="M13 6L19 12L13 18" fill="none" stroke="currentColor" stroke-width="2"></path>
-          </svg>
-      </span>
-  `;
-
-  content.append(button);
+  /* =====================================================
+     FINAL STRUCTURE
+     ===================================================== */
 
   if (imageRow) {
     block.replaceChildren(imageRow, content);
