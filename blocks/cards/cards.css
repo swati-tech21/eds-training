@@ -1,113 +1,460 @@
+/* =========================================================
+   REMOVE GAP BETWEEN HERO AND CARDS
+   ========================================================= */
+
+/*
+ * Global EDS CSS normally has:
+ *
+ * main > .section {
+ *   margin: 40px 0;
+ * }
+ *
+ * This removes the bottom margin ONLY when a hero
+ * is directly followed by the cards section.
+ */
+main > .hero-container:has(+ .cards-container) {
+  margin-bottom: 0;
+}
+
+/* Remove top spacing from cards after hero */
+main > .hero-container + .cards-container {
+  margin-top: 0;
+  padding-top: 0;
+}
+
+
+/* =========================================================
+   CARDS CONTAINER / WRAPPER
+   ========================================================= */
+
+.cards-container {
+  margin-top: 0;
+  padding-top: 0;
+}
+
+/*
+ * Make cards full width.
+ * Removes default EDS wrapper max-width/padding.
+ */
+.cards-container .cards-wrapper {
+  max-width: unset;
+  width: 100%;
+
+  margin: 0;
+  padding: 0;
+}
+
+
+/* =========================================================
+   CARDS GRID
+   ========================================================= */
 
 .cards.arrow-icon {
-    display: grid;
-    grid-template-columns: repeat(2, 1fr);
+  display: grid;
+
+  /* Two equal columns */
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+
+  width: 100%;
+
+  margin: 0;
+  padding: 0;
+
+  background: #fff;
 }
 
+
+/* =========================================================
+   INDIVIDUAL CARD
+   ========================================================= */
 
 .cards.arrow-icon > div {
-    display: flex;
-    flex-direction: column;
-    padding: 40px;
-    min-height: 346px;
+  display: flex;
+  flex-direction: column;
 
-    border-right: 1.5px solid #d8d8d8;
-    border-bottom: 1.5px solid #d8d8d8;
+  min-width: 0;
+  min-height: 437px;
+
+  padding: 20px 40px 0 113px;
+
+  box-sizing: border-box;
+
+  background: #fff;
+
+  border-bottom: 1.5px solid #d8d8d8;
 }
+
+
+/*
+ * Vertical middle divider
+ *
+ * Because it is on the card itself and the cards start
+ * directly below the hero, the line touches the hero.
+ */
+.cards.arrow-icon > div:nth-child(odd) {
+  border-right: 1.5px solid #aeacac;
+}
+
+
+/* =========================================================
+   CHANGE DEFAULT CARDS ORDER
+   ========================================================= */
+
+/*
+ * Default cards structure:
+ *
+ * <div>
+ *   <div>IMAGE</div>
+ *   <div>CONTENT</div>
+ * </div>
+ *
+ * We want:
+ *
+ * TITLE
+ * CTA
+ *
+ *
+ * IMAGE
+ */
+
 
 /* Content first */
 .cards.arrow-icon > div > div:last-child {
-    order: 1;
+  order: 1;
 }
+
 
 /* Image last */
 .cards.arrow-icon > div > div:first-child {
-    order: 2;
-    margin-top: auto;
+  order: 2;
+
+  margin-top: 27px;
 }
 
-.cards.arrow-icon picture {
-    display: flex;
-    justify-content: center;
-    width: 100%;
+
+/* =========================================================
+   CONTENT AREA
+   ========================================================= */
+
+.cards.arrow-icon > div > div:last-child {
+  width: 100%;
 }
 
-.cards.arrow-icon img {
-    display: block;
-    width: 100%;
-    max-width: 650px;
-    height: auto;
-}
+
+/* =========================================================
+   CARD TITLE
+   ========================================================= */
 
 .cards.arrow-icon h2 {
-    font-family: roboto, sans-serif;
-    /* margin: 0 0 12px; */
-    font-size: 2.2rem;
-    padding: 0px 0px 0px 113px;
-    /* font-weight: 500; */
+  /* margin: 0 0 26px; */
+
+  /* padding-left: 72px; */
+
+  font-family: roboto, sans-serif;
+  font-size: 1.9rem;
+  font-weight: 400;
+  line-height: 1.15;
+  margin-bottom: 18px;
+  letter-spacing: -1px;
+  color: #000;
 }
 
+
+/* Remove unnecessary paragraph spacing */
 .cards.arrow-icon p {
-    margin: 0;
+  margin: 0;
 }
+
+
+/* =========================================================
+   CTA LINK
+   ========================================================= */
 
 .cards.arrow-icon p a {
-    display: inline-flex;
-    align-items: center;
-    gap: 8px;
-
-    color: #000 !important;
-    text-decoration: none;
-    font-size: 15px;
-    font-weight: 500;
-}
-
-.cards.arrow-icon .cta-icon {
-    width: 16px;
-    height: 16px;
-    flex-shrink: 0;
-}
-
-@media (max-width:768px){
-
-    .cards.arrow-icon{
-        grid-template-columns:1fr;
-    }
-
-}
-p a {
   display: inline-flex;
   align-items: center;
-  gap: 8px;
+
+  gap: 5px;
+
+  /* margin-left: 72px; */
+
+  color: #000 !important;
+
+  font-size: 16px;
+  font-weight: 500;
+  line-height: 1.2;
+
+  text-decoration: none;
+
+  cursor: pointer;
 }
 
-.arrow-wrapper {
+
+/* Prevent default EDS button styling if link becomes a button */
+.cards.arrow-icon p.button-container {
+  margin: 0;
+}
+
+.cards.arrow-icon p.button-container a {
+  background: transparent;
+  border: 0;
+  border-radius: 0;
+
+  padding: 0;
+
+  color: #000 !important;
+}
+
+
+/* =========================================================
+   IMAGE
+   ========================================================= */
+
+.cards.arrow-icon > div > div:first-child {
+  width: 100%;
+}
+
+
+/* Picture container */
+.cards.arrow-icon picture {
+  display: flex;
+
+  justify-content: center;
+  align-items: flex-end;
+
+  width: 100%;
+
+  margin: 0;
+  padding: 0;
+}
+
+
+/* Car image */
+.cards.arrow-icon img {
+  display: block;
+
+  width: 100%;
+  max-width: 650px;
+
+  height: auto;
+ margin-left: -38px;
+
+
+  /* margin: 0 auto; */
+
+  object-fit: contain;
+  object-position: center bottom;
+}
+
+
+/* =========================================================
+   ARROW WRAPPER
+   ========================================================= */
+
+.cards.arrow-icon .arrow-wrapper {
   position: relative;
+
+  display: inline-block;
+
   width: 18px;
   height: 18px;
+
+  flex: 0 0 18px;
+
   overflow: hidden;
 }
 
-.arrow {
+
+/* =========================================================
+   BOTH ARROWS
+   ========================================================= */
+
+.cards.arrow-icon .arrow {
   position: absolute;
-  inset: 0;
+
+  top: 0;
+  left: 0;
+
   width: 18px;
   height: 18px;
-  transition: transform .3s ease;
+
+  transition: transform 0.3s ease;
 }
 
-.arrow-current {
+
+/* Visible arrow */
+.cards.arrow-icon .arrow-current {
   transform: translateX(0);
 }
 
-.arrow-next {
+
+/* Second arrow waiting on left */
+.cards.arrow-icon .arrow-next {
   transform: translateX(-22px);
 }
 
-p a:hover .arrow-current {
+
+/* =========================================================
+   ARROW HOVER ANIMATION
+   ========================================================= */
+
+/* Current arrow moves right */
+.cards.arrow-icon p a:hover .arrow-current {
   transform: translateX(22px);
 }
 
-p a:hover .arrow-next {
+
+/* New arrow enters from left */
+.cards.arrow-icon p a:hover .arrow-next {
   transform: translateX(0);
+}
+
+
+/* =========================================================
+   LINK HOVER
+   ========================================================= */
+
+.cards.arrow-icon p a:hover {
+  color: #000 !important;
+
+  text-decoration: none;
+}
+
+
+/* =========================================================
+   TABLET
+   ========================================================= */
+
+@media (max-width: 1024px) {
+
+  .cards.arrow-icon > div {
+    min-height: 470px;
+
+    padding: 40px 32px 0;
+  }
+
+
+  /* Title */
+  .cards.arrow-icon h2 {
+    padding-left: 40px;
+    
+    font-size: 2rem;
+  }
+
+
+  /* CTA */
+  .cards.arrow-icon p a {
+    margin-left: 40px;
+  }
+
+
+  /* Image */
+  .cards.arrow-icon img {
+    max-width: 550px;
+  }
+}
+
+
+/* =========================================================
+   MOBILE
+   ========================================================= */
+
+@media (max-width: 768px) {
+
+  /*
+   * Change from two columns to one column
+   */
+  .cards.arrow-icon {
+    grid-template-columns: 1fr;
+  }
+
+
+  /* Individual card */
+  .cards.arrow-icon > div {
+    min-height: 430px;
+
+    padding: 36px 24px 0;
+
+    border-right: 0;
+    border-bottom: 1px solid #d8d8d8;
+  }
+
+
+  /*
+   * Remove desktop middle divider
+   */
+  .cards.arrow-icon > div:nth-child(odd) {
+    border-right: 0;
+  }
+
+
+  /* Title */
+  .cards.arrow-icon h2 {
+    margin-bottom: 20px;
+
+    padding-left: 0;
+
+    font-size: 1.8rem;
+  }
+
+
+  /* CTA */
+  .cards.arrow-icon p a {
+    margin-left: 0;
+
+    font-size: 15px;
+  }
+
+
+  /* Image */
+  .cards.arrow-icon img {
+    max-width: 520px;
+  }
+}
+
+
+/* =========================================================
+   SMALL MOBILE
+   ========================================================= */
+
+@media (max-width: 480px) {
+
+  .cards.arrow-icon > div {
+    min-height: 360px;
+
+    padding: 28px 20px 0;
+  }
+
+
+  .cards.arrow-icon h2 {
+    margin-bottom: 16px;
+
+    font-size: 1.6rem;
+  }
+
+
+  .cards.arrow-icon p a {
+    gap: 8px;
+
+    font-size: 14px;
+  }
+
+
+  .cards.arrow-icon img {
+    max-width: 100%;
+  }
+
+
+  .cards.arrow-icon .arrow-wrapper {
+    width: 16px;
+    height: 16px;
+
+    flex-basis: 16px;
+  }
+
+
+  .cards.arrow-icon .arrow {
+    width: 16px;
+    height: 16px;
+  }
 }

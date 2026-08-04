@@ -1,4 +1,13 @@
 /* large variant */
+main > .section.compact{
+    margin-top: -34px;
+    margin-bottom:-41px;
+    
+}
+
+.cta-list{
+margin: 5.5rem 8rem 6.3rem 7.2rem;
+}
 .cta-list-container{
     align-items: center;
     
@@ -10,6 +19,7 @@
     /* align-items: center; */
     color: black !important;
     /* padding: 10px 0; */
+    width: 65.5rem;
     text-decoration: none !important;
     /* border-bottom: 1px solid #d8d8d8; */
 }
@@ -18,15 +28,18 @@
 }
 
 .cta-list.large .cta-item span {
-    font-size: clamp(60px, 7vw, 96px);
+    font-family: roboto, sans-serif;
+    font-size: 111px;
     line-height: 1;
+    letter-spacing: -0.3rem;
     font-weight: 400;
 }
 
 
 .cta-list.large .cta-icon {
-    width: 394px;
-    height: 57px;
+       /* width: 252px; */
+    padding-top: 2rem;
+    height: 56px;
 }
 
 /* compact variant */
@@ -41,7 +54,7 @@
     grid-template-columns: 1fr auto;
     align-items: center;
     color: black !important;
-    padding-bottom: 20px;
+    padding-bottom: 13px;
     text-decoration: none !important;
 
     border-bottom: 1px solid black;

@@ -1,3 +1,8 @@
+main > .section.teaser-container {
+    margin-top: -19px;
+    margin-bottom: 61px;
+}
+
 .teaser.charging {
   display: grid;
   grid-template-columns: minmax(0, 45%) minmax(0, 1fr);
@@ -13,7 +18,7 @@
 .charging-left {
   display: flex;
   align-items: center;
-  gap: 1rem;
+  gap: 1px;
 }
 
 .charging-icon {
@@ -22,24 +27,25 @@
 
 .charging-icon svg {
     width: 108px;
-    height: 107px;
+    height: 103px;
     margin-top: 3rem;
-    margin-left: 4.5rem;
+    margin-left: 5.5rem;
 
 }
 
 .charging-left h1 {
-  margin: 0;
-  font-size: clamp(5rem, 8vw, 8.5rem);
+  margin: 0;  
+  font-family: roboto, sans-serif;
+  font-size: 6.7rem;
   font-weight: 400;
   line-height: .9;
-  /* letter-spacing: -0.04em; */
+  letter-spacing: -0.04em;
 }
 
 .charging-right p {
     
   font-family: roboto, sans-serif;
-  margin: 0 0 2rem;
+  /* margin: 0 0 2rem; */
   font-size: 1rem;
   font-weight: 400;
   line-height: 1.25;
@@ -53,7 +59,7 @@
 }
 
 .charging-right{
-margin-top: 5rem;
+ margin-bottom: -13px;
 }
 .charging-cta {
   display: inline-flex;

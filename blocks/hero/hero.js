@@ -1,11 +1,14 @@
 function normalizeHeroHeadings(container) {
-  const headings = [...container.querySelectorAll('h1, h2, h3, h4, h5, h6')];
+  const headings = [...container.querySelectorAll('h1,h2,h3,h4,h5,h6')];
 
   if (headings.length >= 2) {
-    // Case: separate heading elements (h1+h2, h2+h3, etc.), regardless of nesting depth
     headings[0].classList.add('hero-title');
     headings[1].classList.add('hero-subtitle');
-    headings.slice(2).forEach((h) => h.classList.add('hero-subtitle'));
+
+    headings.slice(2).forEach((h) => {
+      h.classList.add('hero-subtitle');
+    });
+
     return;
   }
 
@@ -14,16 +17,17 @@ function normalizeHeroHeadings(container) {
     heading.classList.add('hero-title');
 
     const br = heading.querySelector('br');
+
     if (br) {
-      // Case: single heading, text + <br> + text
       const span = document.createElement('span');
       span.className = 'hero-subtitle-text';
 
       let next = br.nextSibling;
+
       while (next) {
-        const toMove = next;
+        const node = next;
         next = next.nextSibling;
-        span.appendChild(toMove);
+        span.appendChild(node);
       }
 
       br.after(span);
@@ -32,68 +36,82 @@ function normalizeHeroHeadings(container) {
 }
 
 export default function decorate(block) {
-  console.log(block)
-  const children = [...block.children];
+  const rows = [...block.children];
 
-  const hasImage = children[0]?.querySelector('picture, img');
+  const hasImage = rows[0]?.querySelector('picture,img');
 
-  let image;
-  let title;
-  let subtitle;
+  let imageRow;
+  let headingRow;
+  let descriptionRow;
   let ctaRow;
 
   if (hasImage) {
-    [image, title, subtitle, ctaRow] = children;
+    [imageRow, headingRow, descriptionRow, ctaRow] = rows;
   } else {
-    [title, subtitle, ctaRow] = children;
-  }
-
-  if (!title || !subtitle || !ctaRow) {
-    return;
-  }
-
-  if (image) {
-    image.classList.add('hero-image');
-  } else {
+    [headingRow, descriptionRow, ctaRow] = rows;
     block.classList.add('text-only');
   }
 
-  const ctaParts = [...ctaRow.querySelectorAll('h1, h2, h3, h4, h5, h6, p')];
+  if (!headingRow || !descriptionRow || !ctaRow) {
+    return;
+  }
 
-  const ctaLabel = ctaParts[0]?.textContent.trim();
-  const ctaUrlText = ctaParts[1]?.textContent.trim() || '#';
+  // image wrapper
+  if (imageRow) {
+    imageRow.classList.add('hero-image');
+  }
 
-  const button = document.createElement('a');
-  button.className = 'hero-cta';
-  button.href = ctaUrlText.startsWith('http')
-    ? ctaUrlText
-    : `https://${ctaUrlText}`;
+  
 
-  button.innerHTML = `
-    <span>${ctaLabel}</span>
-
-    <span class="arrow-wrapper">
-      <svg class="arrow arrow-current" viewBox="0 0 24 24" aria-hidden="true">
-        <path d="M3 12H19" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="square"></path>
-        <path d="M13 6L19 12L13 18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="square" stroke-linejoin="miter"></path>
-      </svg>
-
-      <svg class="arrow arrow-next" viewBox="0 0 24 24" aria-hidden="true">
-        <path d="M3 12H19" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="square"></path>
-        <path d="M13 6L19 12L13 18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="square" stroke-linejoin="miter"></path>
-      </svg>
-    </span>
-  `;
-
+  // content wrapper
   const content = document.createElement('div');
   content.className = 'hero-content';
 
-  content.append(title, subtitle, button);
+  content.append(headingRow);
+
+  if (descriptionRow) {
+  const description = descriptionRow.querySelector('p');
+
+  if (description) {
+    description.classList.add('hero-description');
+  }
+}
+
+  content.append(descriptionRow);
 
   normalizeHeroHeadings(content);
 
-  if (image) {
-    block.replaceChildren(image, content);
+  // CTA
+  const paragraphs = [...ctaRow.querySelectorAll('p')];
+
+  const label = paragraphs[0]?.textContent.trim() || 'Read more';
+  const url = paragraphs[1]?.textContent.trim() || '#';
+
+  const button = document.createElement('a');
+
+  button.className = 'hero-cta';
+  button.href = url.startsWith('http') ? url : `https://${url}`;
+
+  button.innerHTML = `
+      <span>${label}</span>
+
+      <span class="arrow-wrapper">
+          <svg class="arrow arrow-current" viewBox="0 0 24 24" aria-hidden="true">
+              <path d="M3 12H19" fill="none" stroke="currentColor" stroke-width="2"></path>
+              <path d="M13 6L19 12L13 18" fill="none" stroke="currentColor" stroke-width="2"></path>
+          </svg>
+
+          <svg class="arrow arrow-next" viewBox="0 0 24 24" aria-hidden="true">
+              <path d="M3 12H19" fill="none" stroke="currentColor" stroke-width="2"></path>
+              <path d="M13 6L19 12L13 18" fill="none" stroke="currentColor" stroke-width="2"></path>
+          </svg>
+      </span>
+  `;
+
+  content.append(button);
+
+  if (imageRow) {
+    block.replaceChildren(imageRow, content);
   } else {
     block.replaceChildren(content);
   }

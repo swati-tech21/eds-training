@@ -49,7 +49,7 @@ export default function decorate(block) {
   left.append(icon, ...headingRow.children);
 
   right.append(...descriptionRow.children);
-
+debugger;
   const link = ctaRow.querySelector('a');
 
   if (link) {

@@ -1,99 +1,166 @@
+/* ==========================================================================
+   Base Hero
+   ========================================================================== */
+
 .hero.block {
   position: relative;
-   min-height: 514px;
   display: flex;
   align-items: center;
-  overflow: hidden; 
-  
+  overflow: hidden;
 }
+
+/* ==========================================================================
+   Hero Variants
+   ========================================================================== */
+
+.hero.block.large {
+  min-height: 650px;
+}
+
+.hero.block.medium {
+  min-height: 520px;
+}
+
+.hero.block.text-only-grey {
+  min-height: 520px;
+  background: #ececec;
+}
+
+/* ==========================================================================
+   Hero Image
+   ========================================================================== */
 
 .hero.block .hero-image {
   position: absolute;
   inset: 0;
   z-index: 0;
-  margin: 0;
 }
 
 .hero.block .hero-image picture {
-  position: absolute;
-  inset: 0;
+  display: block;
+  width: 100%;
+  height: 100%;
 }
 
 .hero.block .hero-image img {
+  display: block;
   width: 100%;
   height: 100%;
+
   object-fit: cover;
   object-position: center;
-  display: block;
 }
+
+/* ==========================================================================
+   Text-only Grey Illustration
+   ========================================================================== */
+
+.hero.block.text-only-grey .hero-image img {
+  object-fit: contain;
+  object-position: right bottom;
+}
+
+/* ==========================================================================
+   Hero Content
+   ========================================================================== */
 
 .hero.block .hero-content {
   position: relative;
   z-index: 1;
+
   max-width: 420px;
+
   padding: 0 40px;
-  margin-left: 4.5rem;
-  margin-bottom: 9rem;
+  margin-left: 5rem;
+
+  /* Don't use a huge margin-bottom */
+  margin-bottom: 89px;
 }
 
 
-/* was: .hero.block .hero-content h1 */
+.hero-description{
+    font-size: 1rem;
+    font-weight: 500;
+    letter-spacing: -0.6px;
+    
+    line-height: 22px;
+    width: 19rem;
+}
+/* ==========================================================================
+   Hero Title
+   ========================================================================== */
+
 .hero.block .hero-content .hero-title {
-  font-family: roboto, sans-serif;
+  font-family: Roboto, sans-serif;
   font-size: 31px;
   font-weight: 400;
-  margin: 0 0 1px;
   line-height: 1;
   letter-spacing: -1.5px;
-  color: #0d0d0d;
+
+  margin: 0;
+
+  color: #111;
 }
 
-/* covers both: separate subtitle heading, AND span wrapped after <br> */
+/* ==========================================================================
+   Hero Subtitle
+   ========================================================================== */
+
 .hero.block .hero-content .hero-subtitle,
 .hero.block .hero-content .hero-title .hero-subtitle-text {
-  font-family: roboto, sans-serif;
+  display: block;
+
+  margin-top: 2px;
+
+  width: 20rem;
+
+  font-family: Roboto, sans-serif;
   font-size: 31px;
   font-weight: 400;
-  color: #6e6565;;
-  margin: 0 0 1px;
   line-height: 1;
   letter-spacing: -1.5px;
-  display: block;
-  width: 20rem;
+
+  color: #666;
 }
 
-.hero.block .hero-content .button-container {
-  margin: 0;
-}
+/* ==========================================================================
+   CTA
+   ========================================================================== */
 
 .hero.block .hero-cta {
-    display: inline-flex;
-    align-items: center;
-    gap: 7px;
-    padding: 14px 14px;
-    border: 1.4px solid var(--text-color, #0d0d0d);
-    background: transparent;
-    color: var(--text-color, #0d0d0d);
-    font-size: 16px;
-    font-weight: 500;
-    height: 18px;
-    width: fit-content;
-    white-space: nowrap;
-    text-decoration: none;
-    transition: border-color 0.3s ease;
-    margin-top: 2rem;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+
+  margin-top: 1.5rem;
+
+  padding: 14px 18px;
+
+  border: 1.4px solid #111;
+
+  color: #111;
+  text-decoration: none;
+
+  font-size: 16px;
+  font-weight: 500;
+
+  white-space: nowrap;
+
+  transition: border-color .3s ease;
 }
 
-.hero.block .hero-cta:hover,
-.hero.block .hero-cta:focus-visible {
-  border-color: #7a7a7a;
+.hero.block .hero-cta:hover {
+  border-color: #777;
 }
 
 .hero.block .hero-cta svg {
-  width: 16px;
-  height: 16px;
-  flex-shrink: 0;
+  width: 18px;
+  height: 18px;
 }
+
+/* ==========================================================================
+   Arrow Animation
+   ========================================================================== */
 
 .hero.block .arrow-wrapper {
   position: relative;
@@ -104,15 +171,12 @@
 
 .hero.block .arrow {
   position: absolute;
-  top: 0;
-  left: 0;
+  inset: 0;
+
   width: 18px;
   height: 18px;
-  transition: transform 0.35s ease;
-}
 
-.hero.block .arrow polyline {
-  stroke: currentColor;
+  transition: transform .35s ease;
 }
 
 .hero.block .arrow-current {
@@ -131,23 +195,21 @@
   transform: translateX(0);
 }
 
-.hero.text-only-grey {
-  background-color: #ececec;
-}
-
-.hero.text-only-grey .hero-content {
-  max-width: 480px;
-}
+/* ==========================================================================
+   Responsive
+   ========================================================================== */
 
 @media (max-width: 900px) {
-  .hero.block {
-    min-height: 480px;
-    padding: 48px 0;
-    align-items: flex-start;
+
+  .hero.block.large,
+  .hero.block.medium,
+  .hero.block.text-only-grey {
+    min-height: 520px;
   }
 
   .hero.block .hero-content {
-    padding: 0 24px;
+    margin: 0;
+    padding: 40px 24px;
     max-width: 100%;
   }
 
@@ -157,6 +219,7 @@
 
   .hero.block .hero-content .hero-subtitle,
   .hero.block .hero-content .hero-title .hero-subtitle-text {
+    width: auto;
     font-size: 20px;
   }
 }
