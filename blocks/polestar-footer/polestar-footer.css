@@ -1,6 +1,12 @@
 /* =========================================================
    POLESTAR FOOTER
    ========================================================= */
+footer .footer > div {
+    margin: auto;
+    max-width: 1200px;
+    padding: 73px 24px 24px;
+    background: rgb(240, 240, 240);
+}
 
 .footer,
 .footer-wrapper {

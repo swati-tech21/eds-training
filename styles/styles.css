@@ -510,7 +510,7 @@ main .pink{
     height: auto;
 
     min-height: 0;
-
+    background: rgb(233 228 228);
     margin: 0;
 
     box-sizing: border-box;

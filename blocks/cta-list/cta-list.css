@@ -240,6 +240,7 @@ main > .section.compact {
     width: 100%;
     max-width: 100%;
     min-width: 0;
+    padding: 16px 4px 12px 24px;
   }
 
   .cta-list.large .cta-item {
@@ -323,7 +324,7 @@ main > .section.compact {
   .cta-list.compact {
     display: grid;
     grid-template-columns: minmax(0, 1fr);
-
+    padding: 78px 23px 81px 23px;
     width: 100%;
     max-width: 100%;
     min-width: 0;
@@ -349,15 +350,15 @@ main > .section.compact {
   .cta-list.compact .cta-item span {
     min-width: 0;
 
-    font-size: 22px;
+    font-size: 27px;
     line-height: 1.1;
 
     white-space: normal;
   }
 
   .cta-list.compact .cta-icon {
-    width: 20px;
-    height: 20px;
+    width: 29px;
+    height: 29px;
 
     flex-shrink: 0;
   }
@@ -383,15 +384,16 @@ main > .section.compact {
   .cta-list.large .cta-item span {
     width: 190px;
     max-width: 100%;
-    min-width: 0;
-
+    min-width: 0;    
+    margin-bottom: 20px;
     font-size: 40px;
     line-height: 0.92;
     letter-spacing: -2px;
   }
 
   .cta-list.large .cta-icon {
-    width: 24px;
-    height: 24px;
+            width: 53px;
+        height: 56px;
+        padding-bottom: 35px;
   }
 }

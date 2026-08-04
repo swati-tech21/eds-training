@@ -376,7 +376,7 @@ main > .hero-container + .cards-container {
     padding: 36px 24px 0;
 
     border-right: 0;
-    border-bottom: 1px solid #d8d8d8;
+    border-bottom: 1.5px solid #d8d8d8;
   }
 
 
